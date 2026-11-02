@@ -59,12 +59,12 @@ mixed-dex:
 mixed-dex-down:
 	docker compose $(MIXED_DEX) down -v --remove-orphans
 
-# Build the lasair image from source (Dockerfile.mesh = the exact image CI publishes).
+# Build the lasair image from source (Dockerfile.node = the exact image CI publishes).
 # Requires the private lasair checkout next to this repo (or LASAIR_SRC=...).
 build-local:
-	@test -f $(LASAIR_SRC)/Dockerfile.mesh || \
+	@test -f $(LASAIR_SRC)/Dockerfile.node || \
 	  { echo "no lasair source at $(LASAIR_SRC) (set LASAIR_SRC=/path/to/lasair)"; exit 1; }
-	docker build -f $(LASAIR_SRC)/Dockerfile.mesh -t $(LOCAL_IMAGE) $(LASAIR_SRC)
+	docker build -f $(LASAIR_SRC)/Dockerfile.node -t $(LOCAL_IMAGE) $(LASAIR_SRC)
 
 local: build-local
 	LASAIR_IMAGE=$(LOCAL_IMAGE) docker compose up -d --force-recreate
