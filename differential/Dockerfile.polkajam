@@ -1,5 +1,5 @@
 # PolkaJam differential lane — fetches the PUBLIC binary-only release at BUILD time.
-# Compliance (see lasair docs/DISCLOSURES.md, decision Aodh 2026-06-26): PolkaJam is used
+# Compliance (see lasair docs/DISCLOSURES.md, decision the maintainer 2026-06-26): PolkaJam is used
 # as a BLACK BOX only; the binary is fetched from paritytech/polkajam-releases and is
 # never committed to this repo. Pin the release with --build-arg PJ_RELEASE=<tag>.
 FROM debian:bookworm-slim

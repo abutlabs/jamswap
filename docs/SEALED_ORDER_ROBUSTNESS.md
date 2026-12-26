@@ -89,7 +89,7 @@ commit still accumulating). The planner reveals Fergie *because Alice's price ma
 cross*. The gate then drops Alice. The round clears with Fergie alone → fills 0 →
 `_record_exec` marks it `cancelled` (`server.py:1231`, sealed + not `_carried` + filled 0).
 **Fergie's order both leaked its terms (it revealed) and vanished (IOC), and never traded
-against the counterparty that existed.** This is exactly what Aodh observed.
+against the counterparty that existed.** This is exactly what the maintainer observed.
 
 Root cause: two stages gate on two different views (plaintext-all vs commit-on-chain),
 and the reveal decision is made *before* the gate that invalidates it.
@@ -138,7 +138,7 @@ they're dropped. To the user this is indistinguishable from a loss.
 ### Cross-cutting: F7 — silent outcomes
 
 Across F1–F6 the terminal state a user sees is at best `cancelled` with **no reason**, and
-at worst a mempool vanish with no receipt at all. Aodh's literal question — *"Fergie's
+at worst a mempool vanish with no receipt at all. The maintainer's literal question — *"Fergie's
 order disappeared but no balance update — why?"* — is the design failing to explain
 itself. A reliability guarantee the user can't observe isn't a guarantee.
 
