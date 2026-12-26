@@ -1,0 +1,17 @@
+[package]
+name = "jam-build"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Build a JAM service/authorizer crate into a .jam blob for GP 0.8.1 (polkavm-linker 0.38)"
+publish = false
+
+# Standalone: not part of any workspace.
+[workspace]
+
+[dependencies]
+polkavm-linker = "=0.38.0"
+jam-program-blob-common = { version = "=0.2.0", default-features = false }
+codec = { package = "jam-codec", version = "0.1.1", default-features = false, features = ["derive"] }
+serde_json = "1"
+blake2b_simd = "1"
